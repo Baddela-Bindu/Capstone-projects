@@ -1,20 +1,49 @@
-commit e4f15ea775696cdb504a6d96c3ec01a75e83bbc7
+commit d5c1c998bb9a21af78136d37e0089fc3c77b0281
 Capstone Hands-on 4: structured logging and request tracing
 
- .gitignore                      |   3 +-
- README.md                       |  71 +++++++++++----
- app/logging_config.py           |  85 ++++++++++++++++++
- app/main.py                     |  28 +++++-
- app/middleware/__init__.py      |   1 +
- app/middleware/request_id.py    |  55 ++++++++++++
- app/routes/devices.py           |   4 +
- app/services/device_service.py  |  16 +++-
- evidence/hands-on-4-results.txt |  47 ++++++++++
- evidence/redaction-result.txt   |   1 +
- evidence/trace-results.txt      |   4 +
- requirements.txt                |   3 +-
- tests/conftest.py               |  24 ++++-
- tests/test_api.py               |   8 --
- tests/test_logging_config.py    |  64 ++++++++++++++
- tests/test_request_tracing.py   | 192 ++++++++++++++++++++++++++++++++++++++++
- 16 files changed, 575 insertions(+), 31 deletions(-)
+ capstone 4/.gitignore                              |   7 +
+ capstone 4/.vscode/settings.json                   |   3 +
+ capstone 4/README.md                               | 137 +++++++++++++++
+ capstone 4/app/__init__.py                         |   1 +
+ capstone 4/app/db/database.py                      |  32 ++++
+ capstone 4/app/db/models.py                        |  25 +++
+ capstone 4/app/events.py                           |  14 ++
+ capstone 4/app/logging_config.py                   |  85 +++++++++
+ capstone 4/app/main.py                             |  74 ++++++++
+ capstone 4/app/middleware/__init__.py              |   1 +
+ capstone 4/app/middleware/request_id.py            |  55 ++++++
+ capstone 4/app/models.py                           |  60 +++++++
+ capstone 4/app/repositories/__init__.py            |   1 +
+ capstone 4/app/repositories/contracts.py           |  17 ++
+ capstone 4/app/repositories/device_repository.py   |  31 ++++
+ .../repositories/sqlalchemy_device_repository.py   |  61 +++++++
+ capstone 4/app/routes/__init__.py                  |   1 +
+ capstone 4/app/routes/devices.py                   |  96 +++++++++++
+ capstone 4/app/services/__init__.py                |   1 +
+ capstone 4/app/services/device_service.py          |  72 ++++++++
+ capstone 4/app/services/probe.py                   |   6 +
+ capstone 4/evidence/hands-on-4-alert.png           | Bin 0 -> 24696 bytes
+ capstone 4/evidence/hands-on-4-alert.txt           |  10 ++
+ capstone 4/evidence/hands-on-4-commit.png          | Bin 0 -> 45880 bytes
+ capstone 4/evidence/hands-on-4-commit.txt          |  20 +++
+ capstone 4/evidence/hands-on-4-docs.png            | Bin 0 -> 100375 bytes
+ capstone 4/evidence/hands-on-4-pytest.txt          |   2 +
+ capstone 4/evidence/hands-on-4-redaction.png       | Bin 0 -> 11820 bytes
+ capstone 4/evidence/hands-on-4-response.png        | Bin 0 -> 19985 bytes
+ capstone 4/evidence/hands-on-4-response.txt        |   8 +
+ capstone 4/evidence/hands-on-4-results.txt         |  47 +++++
+ capstone 4/evidence/hands-on-4-tests.png           | Bin 0 -> 5831 bytes
+ capstone 4/evidence/hands-on-4-trace.png           | Bin 0 -> 49938 bytes
+ capstone 4/evidence/redaction-result.txt           |   1 +
+ capstone 4/evidence/trace-results.txt              |   4 +
+ capstone 4/examples/__init__.py                    |   1 +
+ capstone 4/examples/async_probe_demo.py            |  23 +++
+ capstone 4/examples/sqlite_crud_demo.py            |  47 +++++
+ capstone 4/requirements.txt                        |   8 +
+ capstone 4/tests/conftest.py                       |  42 +++++
+ capstone 4/tests/test_api.py                       |  89 ++++++++++
+ capstone 4/tests/test_device_service.py            | 127 ++++++++++++++
+ capstone 4/tests/test_logging_config.py            |  64 +++++++
+ capstone 4/tests/test_request_tracing.py           | 192 +++++++++++++++++++++
+ capstone 4/tests/test_sqlalchemy_repository.py     |  81 +++++++++
+ 45 files changed, 1546 insertions(+)

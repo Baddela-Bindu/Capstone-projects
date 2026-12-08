@@ -1,0 +1,1 @@
+{"token": "***", "device_id": "RTR-TEST", "event": "redaction_demo", "level": "info", "logger": "netpulse.tests", "timestamp": "2026-12-08T13:09:00.337993Z"}

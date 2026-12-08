@@ -1,0 +1,10 @@
+RTR-401: exactly one persisted offline alert.
+Repeated offline PATCH: no additional alert; existing alerts unchanged.
+[
+  {
+    "device_id": "RTR-401",
+    "message": "Device RTR-401 went offline.",
+    "timestamp": "2026-12-08T13:08:28.441545Z"
+  }
+]
+Summary: {"total_devices": 7, "online_count": 3, "offline_count": 4, "device_types": ["router", "server", "switch"]}

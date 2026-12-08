@@ -1,0 +1,47 @@
+Registered fresh devices: ['RTR-401', 'SW-402']
+Traced PATCH response: {
+  "status": 200,
+  "request_id": "lab-trace-401",
+  "body": {
+    "device_id": "RTR-401",
+    "name": "Branch Router",
+    "device_type": "router",
+    "ip_address": "192.168.10.41",
+    "status": "offline"
+  }
+}
+Repeated PATCH: 200; no duplicate alert.
+Persisted new alert: [
+  {
+    "device_id": "RTR-401",
+    "message": "Device RTR-401 went offline.",
+    "timestamp": "2026-12-08T13:08:28.441545Z"
+  }
+]
+Non-mutating probe: {"device_id": "RTR-401", "reachable": true, "simulated": true}
+Generated request ID: 7da44eb486e847dc8ee2ddbc73f3b15e
+Safe client request ID returned: lab-trace-101
+Invalid request ID replaced: 257e3944919e4489ae0aa2e09ef774d4
+Handled missing device: {"status": 404, "request_id": "lab-trace-301", "body": {"detail": "Device not found"}}
+......................................................                   [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/bbaddela615/Desktop/capstoneproject/capstone 4/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+54 passed, 1 warning in 2.45s
+
+Verified: original Capstone 3 records preserved; Capstone 3 app unchanged; live Capstone 4 data unchanged by pytest.
+Current summary: {
+  "total_devices": 7,
+  "online_count": 3,
+  "offline_count": 4,
+  "device_types": [
+    "router",
+    "server",
+    "switch"
+  ]
+}
+Total alerts: 4
+After Uvicorn restart: 7 devices, 4 alerts; RTR-401 remains offline with exactly one alert.

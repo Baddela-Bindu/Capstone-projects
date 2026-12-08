@@ -1,0 +1,20 @@
+commit e4f15ea775696cdb504a6d96c3ec01a75e83bbc7
+Capstone Hands-on 4: structured logging and request tracing
+
+ .gitignore                      |   3 +-
+ README.md                       |  71 +++++++++++----
+ app/logging_config.py           |  85 ++++++++++++++++++
+ app/main.py                     |  28 +++++-
+ app/middleware/__init__.py      |   1 +
+ app/middleware/request_id.py    |  55 ++++++++++++
+ app/routes/devices.py           |   4 +
+ app/services/device_service.py  |  16 +++-
+ evidence/hands-on-4-results.txt |  47 ++++++++++
+ evidence/redaction-result.txt   |   1 +
+ evidence/trace-results.txt      |   4 +
+ requirements.txt                |   3 +-
+ tests/conftest.py               |  24 ++++-
+ tests/test_api.py               |   8 --
+ tests/test_logging_config.py    |  64 ++++++++++++++
+ tests/test_request_tracing.py   | 192 ++++++++++++++++++++++++++++++++++++++++
+ 16 files changed, 575 insertions(+), 31 deletions(-)

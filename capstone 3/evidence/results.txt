@@ -1,0 +1,45 @@
+After Uvicorn restart: {
+  "/devices": [
+    {
+      "device_id": "RTR-101",
+      "name": "Branch Router",
+      "device_type": "router",
+      "ip_address": "192.168.10.1",
+      "status": "offline"
+    },
+    {
+      "device_id": "SW-102",
+      "name": "Floor Switch",
+      "device_type": "switch",
+      "ip_address": "192.168.10.2",
+      "status": "online"
+    }
+  ],
+  "/alerts": [
+    {
+      "device_id": "RTR-101",
+      "message": "Device RTR-101 went offline.",
+      "timestamp": "2026-12-08T12:22:49.202232Z"
+    }
+  ],
+  "/devices/summary": {
+    "total_devices": 2,
+    "online_count": 1,
+    "offline_count": 1,
+    "device_types": [
+      "router",
+      "switch"
+    ]
+  }
+}
+...........................                                              [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/bbaddela615/Desktop/capstoneproject/capstone 3/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+27 passed, 1 warning in 1.68s
+
+Verified: live devices, alerts and summary unchanged after pytest.
+Health: {'status': 'ok'}

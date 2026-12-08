@@ -1,0 +1,54 @@
+commit 8764b5081e09d60e1b61bcdcd0d75dd09f525da2
+Author:     Ubuntu <bbaddela615@VMLab15-1329615.35veqjxfcgpu1lnlfwvjy5lfth.rx.internal.cloudapp.net>
+AuthorDate: Tue Dec 8 12:26:26 2026 +0000
+Commit:     Ubuntu <bbaddela615@VMLab15-1329615.35veqjxfcgpu1lnlfwvjy5lfth.rx.internal.cloudapp.net>
+CommitDate: Tue Dec 8 12:26:26 2026 +0000
+
+    Capstone Hands-on 3: SQLite persistence and runtime
+
+ .gitignore                                       |   4 +-
+ README.md                                        |  42 ++++++++--
+ app/db/database.py                               |  32 ++++++++
+ app/db/models.py                                 |  25 ++++++
+ app/main.py                                      |  13 ++-
+ app/repositories/sqlalchemy_device_repository.py |  61 ++++++++++++++
+ app/routes/devices.py                            |  39 ++++++---
+ evidence/pytest-results.png                      | Bin 0 -> 70782 bytes
+ evidence/results.txt                             |  51 ++++++++++--
+ evidence/swagger-after-restart.png               | Bin 0 -> 361881 bytes
+ evidence/swagger-alert.png                       | Bin 81184 -> 176542 bytes
+ evidence/swagger-devices.png                     | Bin 95576 -> 267235 bytes
+ evidence/swagger-endpoints.png                   | Bin 37434 -> 102348 bytes
+ evidence/swagger-probe.png                       | Bin 108736 -> 194603 bytes
+ examples/sqlite_crud_demo.py                     |  47 +++++++++++
+ requirements.txt                                 |   6 +-
+ tests/conftest.py                                |  20 +++++
+ tests/test_api.py                                |  97 +++++++++++++++++++++++
+ tests/test_sqlalchemy_repository.py              |  81 +++++++++++++++++++
+ 19 files changed, 487 insertions(+), 31 deletions(-)
+
+commit 913132a4f26db571071a38e727465ca976a389fb
+Author:     Ubuntu <bbaddela615@VMLab15-1329615.35veqjxfcgpu1lnlfwvjy5lfth.rx.internal.cloudapp.net>
+AuthorDate: Tue Dec 8 12:17:44 2026 +0000
+Commit:     Ubuntu <bbaddela615@VMLab15-1329615.35veqjxfcgpu1lnlfwvjy5lfth.rx.internal.cloudapp.net>
+CommitDate: Tue Dec 8 12:17:44 2026 +0000
+
+    Capstone Hands-on 2: baseline before SQLite persistence
+
+ README.md                      |  12 +++++++++--
+ app/events.py                  |   4 ++--
+ app/main.py                    |  14 +++++++++++-
+ app/models.py                  |  13 +++++++++++
+ app/repositories/contracts.py  |  17 +++++++++++++++
+ app/routes/devices.py          |  48 +++++++++++++++++++++++++----------------
+ app/services/device_service.py |  20 ++++++++++++++---
+ app/services/probe.py          |   6 ++++++
+ evidence/results.txt           |  10 +++++++++
+ evidence/swagger-alert.png     | Bin 0 -> 81184 bytes
+ evidence/swagger-devices.png   | Bin 0 -> 95576 bytes
+ evidence/swagger-endpoints.png | Bin 0 -> 37434 bytes
+ evidence/swagger-probe.png     | Bin 0 -> 108736 bytes
+ examples/__init__.py           |   1 +
+ examples/async_probe_demo.py   |  23 ++++++++++++++++++++
+ tests/test_device_service.py   |  38 +++++++++++++++++++++++++++++++-
+ 16 files changed, 178 insertions(+), 28 deletions(-)

@@ -1,0 +1,10 @@
+$ python -m pytest -q
+13 passed in 0.29s
+
+$ python -m examples.async_probe_demo
+Sequential: [{'device_id': 'RTR-101', 'reachable': True, 'simulated': True}, {'device_id': 'SW-102', 'reachable': True, 'simulated': True}, {'device_id': 'SRV-103', 'reachable': True, 'simulated': True}]
+Elapsed: 0.601 seconds
+Concurrent: [{'device_id': 'RTR-101', 'reachable': True, 'simulated': True}, {'device_id': 'SW-102', 'reachable': True, 'simulated': True}, {'device_id': 'SRV-103', 'reachable': True, 'simulated': True}]
+Elapsed: 0.200 seconds
+
+After server restart: devices=[], alerts=[], total_devices=0
